@@ -1,0 +1,12 @@
+{
+  "radii_px": [5, 9, 14],
+  "speed_px_day": 2.0,
+  "duration_days": 4.0,
+  "cadence_hours": 6.0,
+  "noise": 0.002,
+  "blur_sigma_px": 0.6,
+  "samples_per_pixel": 4,
+  "threshold": 0.65,
+  "seed": 42,
+  "repeats": 3
+}
