@@ -1,0 +1,7 @@
+{
+  "control_drift_deg_day": -6.061817714453353e-11,
+  "max_control_error_deg": 6.276223984968965e-11,
+  "max_independent_difference_deg": 9.156408964372531e-11,
+  "independent_observed_drift_deg_day": -0.6402516714294894,
+  "final_displacement_from_fixed_lat_px": 20.748395565301678
+}

@@ -10,6 +10,7 @@
 - [Первая серия: солнечные координаты и скорости](docs/SOLAR_MOTION.md)
 - [Серия 8–9 января](docs/JAN08_TRACK_RESULT.md)
 - [Leave-One-Out и широтный дрейф](docs/ROBUSTNESS.md)
+- [Контроль широтного дрейфа](docs/LATITUDE_CHECK.md)
 - [План расширения выборки](docs/SAMPLING_PROTOCOL.md)
 
 ## Windows: один раз настроить рабочую папку
