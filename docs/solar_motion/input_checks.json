@@ -1,0 +1,65 @@
+[
+  {
+    "file": "hmi.ic_45s.2023.01.01_00_01_30_TAI.continuum.fits",
+    "sha256": "731f645d8bbe357601d46ce6f6faf0b021c4c4be76b644695ba3b46ce112b0a8",
+    "date_obs_utc": "2023-01-01T00:00:22.100",
+    "reference_time_utc": "2023-01-01T00:00:45.000",
+    "reference_scale": "tai",
+    "disk_center_lon_error_deg": 0.0,
+    "disk_center_lat_error_deg": -4.440892098500626e-16
+  },
+  {
+    "file": "hmi.ic_45s.2023.01.01_04_01_30_TAI.continuum.fits",
+    "sha256": "03599ee0a3649174005e6d039fff09bed8c6f7ff82eb9f49f0ae961a19513e30",
+    "date_obs_utc": "2023-01-01T04:00:22.300",
+    "reference_time_utc": "2023-01-01T04:00:45.000",
+    "reference_scale": "tai",
+    "disk_center_lon_error_deg": -2.842170943040401e-14,
+    "disk_center_lat_error_deg": -1.3322676295501878e-15
+  },
+  {
+    "file": "hmi.ic_45s.2023.01.01_08_01_30_TAI.continuum.fits",
+    "sha256": "0c7aa1a2a93364084b0f565d81fde623f42657d4ef0859def0c1fe2eb76b9c8b",
+    "date_obs_utc": "2023-01-01T08:00:22.300",
+    "reference_time_utc": "2023-01-01T08:00:45.000",
+    "reference_scale": "tai",
+    "disk_center_lon_error_deg": 0.0,
+    "disk_center_lat_error_deg": 8.881784197001252e-16
+  },
+  {
+    "file": "hmi.ic_45s.2023.01.01_12_01_30_TAI.continuum.fits",
+    "sha256": "48ab3a097a1cd9a2f7d38111e283e36828bb3aa327a5037b6c4efb226bcb3204",
+    "date_obs_utc": "2023-01-01T12:00:22.200",
+    "reference_time_utc": "2023-01-01T12:00:45.000",
+    "reference_scale": "tai",
+    "disk_center_lon_error_deg": 0.0,
+    "disk_center_lat_error_deg": -8.881784197001252e-16
+  },
+  {
+    "file": "hmi.ic_45s.2023.01.01_16_01_30_TAI.continuum.fits",
+    "sha256": "7061bc6c4ef60edb2a9c2e740a9ca98c2746239d39e705fc0b00932b642cfb1a",
+    "date_obs_utc": "2023-01-01T16:00:22.100",
+    "reference_time_utc": "2023-01-01T16:00:45.000",
+    "reference_scale": "tai",
+    "disk_center_lon_error_deg": 0.0,
+    "disk_center_lat_error_deg": -8.881784197001252e-16
+  },
+  {
+    "file": "hmi.ic_45s.2023.01.01_20_01_30_TAI.continuum.fits",
+    "sha256": "ff2ae71c5f9d91d8a67909240fb1accaeed3f931ddb8a7065d6d77f483562d34",
+    "date_obs_utc": "2023-01-01T20:00:22.000",
+    "reference_time_utc": "2023-01-01T20:00:45.000",
+    "reference_scale": "tai",
+    "disk_center_lon_error_deg": -5.684341886080802e-14,
+    "disk_center_lat_error_deg": -8.881784197001252e-16
+  },
+  {
+    "file": "hmi.ic_45s.2023.01.02_00_01_30_TAI.continuum.fits",
+    "sha256": "ffce76a9921ad4fc7a1b329c8a79f9ff03677e8d53f94f2ba11d13ef16659e66",
+    "date_obs_utc": "2023-01-02T00:00:22.100",
+    "reference_time_utc": "2023-01-02T00:00:45.000",
+    "reference_scale": "tai",
+    "disk_center_lon_error_deg": 0.0,
+    "disk_center_lat_error_deg": 4.440892098500626e-16
+  }
+]

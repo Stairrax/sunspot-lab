@@ -1,0 +1,100 @@
+[
+  {
+    "file": "hmi.ic_45s.2023.01.01_00_01_30_TAI.continuum.fits",
+    "sha256": "731f645d8bbe357601d46ce6f6faf0b021c4c4be76b644695ba3b46ce112b0a8",
+    "regions": {
+      "first": [
+        2941,
+        2574
+      ],
+      "neighbor": [
+        2978,
+        2587
+      ]
+    }
+  },
+  {
+    "file": "hmi.ic_45s.2023.01.01_04_01_30_TAI.continuum.fits",
+    "sha256": "03599ee0a3649174005e6d039fff09bed8c6f7ff82eb9f49f0ae961a19513e30",
+    "regions": {
+      "first": [
+        2840,
+        2573
+      ],
+      "neighbor": [
+        2920,
+        2571
+      ]
+    }
+  },
+  {
+    "file": "hmi.ic_45s.2023.01.01_08_01_30_TAI.continuum.fits",
+    "sha256": "0c7aa1a2a93364084b0f565d81fde623f42657d4ef0859def0c1fe2eb76b9c8b",
+    "regions": {
+      "first": [
+        2808,
+        2572
+      ],
+      "neighbor": [
+        2859,
+        2568
+      ]
+    }
+  },
+  {
+    "file": "hmi.ic_45s.2023.01.01_12_01_30_TAI.continuum.fits",
+    "sha256": "48ab3a097a1cd9a2f7d38111e283e36828bb3aa327a5037b6c4efb226bcb3204",
+    "regions": {
+      "first": [
+        2736,
+        2572
+      ],
+      "neighbor": [
+        2789,
+        2568
+      ]
+    }
+  },
+  {
+    "file": "hmi.ic_45s.2023.01.01_16_01_30_TAI.continuum.fits",
+    "sha256": "7061bc6c4ef60edb2a9c2e740a9ca98c2746239d39e705fc0b00932b642cfb1a",
+    "regions": {
+      "first": [
+        2659,
+        2572
+      ],
+      "neighbor": [
+        2722,
+        2567
+      ]
+    }
+  },
+  {
+    "file": "hmi.ic_45s.2023.01.01_20_01_30_TAI.continuum.fits",
+    "sha256": "ff2ae71c5f9d91d8a67909240fb1accaeed3f931ddb8a7065d6d77f483562d34",
+    "regions": {
+      "first": [
+        2577,
+        2572
+      ],
+      "neighbor": [
+        2657,
+        2566
+      ]
+    }
+  },
+  {
+    "file": "hmi.ic_45s.2023.01.02_00_01_30_TAI.continuum.fits",
+    "sha256": "ffce76a9921ad4fc7a1b329c8a79f9ff03677e8d53f94f2ba11d13ef16659e66",
+    "regions": {
+      "first": [
+        2508,
+        2571
+      ],
+      "neighbor": [
+        2585,
+        2563
+      ]
+    }
+  }
+]
