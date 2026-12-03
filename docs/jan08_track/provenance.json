@@ -1,0 +1,17 @@
+{
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "astropy": "7.2.4",
+    "sunpy": "6.1.2",
+    "scikit-image": "0.25.2"
+  },
+  "source_hashes": {
+    "run_jan08_track.py": "70c8bd5b3d3f26d729b0db273c5da68e8fc31c45e3a2f83cdfa9084a6db8a7de",
+    "jan08_track_seeds.json": "48eb1c3305b421315af1f6d4e37a62591665281943b695b8155672a3350af7c8",
+    "solar_motion.py": "25e7bd8099a790393b24a160437d805d5cea55413f76867cde5b8a8f96124740",
+    "component_centers.py": "3287de635b0078fb474ec0f040fa85f47db5fce402ff602497d033d2f28d0913",
+    "core.py": "8e23739d23dd3db5edb6b0a1aba6159a069927069eae5746df5f816ad5d475bd",
+    "run_hmi_pilot.py": "6d971d60d0779f285d5bd4dcf6cc374b3efcf200ecd43ae49136af902ddb6963"
+  }
+}
