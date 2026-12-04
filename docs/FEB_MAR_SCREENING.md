@@ -48,4 +48,4 @@ git pull --ff-only
 powershell -NoProfile -Command "Compress-Archive -Path 'results_hmi_dense_feb15','results_hmi_dense_mar15' -DestinationPath (Join-Path ([Environment]::GetFolderPath('Desktop')) 'feb_mar_dense_review.zip')"
 ```
 
-Ожидается 20 новых FITS. Для угловых координат впоследствии нужны исходные FITS, а для физической интерпретации — независимые проверки, описанные в [PROGRESS.md](PROGRESS.md). Команды плотного обзора ещё не выполнены.
+Ожидается 20 новых FITS. Для угловых координат впоследствии нужны исходные FITS, а для физической интерпретации — независимые проверки, описанные в [PROGRESS.md](PROGRESS.md). Команды выполнены; результаты и следующий этап описаны в [FEB_MAR_DENSE_REVIEW.md](FEB_MAR_DENSE_REVIEW.md).
