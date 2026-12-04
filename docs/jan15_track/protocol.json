@@ -1,0 +1,97 @@
+{
+  "checks": [
+    {
+      "frame": 1,
+      "sha256": "9958730357f2c39e95944c7f967b12a262cbbdc5636b22617d67ffbc51d2f1ef",
+      "center_reproduction_error_px": 0.0,
+      "reference_time": "2023-01-15T00:00:45.000"
+    },
+    {
+      "frame": 2,
+      "sha256": "f57e931c1c57dc0f90270f5f2c4c1c49f3908c99746ac3739c4f60789a7e0144",
+      "center_reproduction_error_px": 0.0,
+      "reference_time": "2023-01-15T04:00:45.000"
+    },
+    {
+      "frame": 3,
+      "sha256": "571b9c48d09c1b2d1d30dc985927e2241dc474f993bef7a31f3a3fb20423b887",
+      "center_reproduction_error_px": 0.0,
+      "reference_time": "2023-01-15T08:00:45.000"
+    },
+    {
+      "frame": 4,
+      "sha256": "5d44601a253c35784cef1a6a823029a2c8628cc6f25d247ca53a8695d98c3225",
+      "center_reproduction_error_px": 0.0,
+      "reference_time": "2023-01-15T12:00:45.000"
+    },
+    {
+      "frame": 5,
+      "sha256": "f62a4b3a7cdcaf6a8d766b5db35a1cd2aa4a3c2847eff55f05c19c937743679f",
+      "center_reproduction_error_px": 0.0,
+      "reference_time": "2023-01-15T16:00:45.000"
+    },
+    {
+      "frame": 6,
+      "sha256": "4529bfdfdc7069ad2e91c22845daafe9cafbd350abcdde2c3c93bd436516e953",
+      "center_reproduction_error_px": 0.0,
+      "reference_time": "2023-01-15T20:00:45.000"
+    },
+    {
+      "frame": 7,
+      "sha256": "025d1d02a0da77141b2176dc689836e8b62960ef24fa7e5c4cd871558f2861af",
+      "center_reproduction_error_px": 0.0,
+      "reference_time": "2023-01-16T00:00:45.000"
+    },
+    {
+      "frame": 8,
+      "sha256": "a1c7159e76da98a0410ab807e3bc2eb632c45f0e92bf03fe8fdf466c677211b5",
+      "center_reproduction_error_px": 0.0,
+      "reference_time": "2023-01-16T04:00:45.000"
+    },
+    {
+      "frame": 9,
+      "sha256": "493ff69f645480305647b261bbfcbb7fb4e55c29a5add5147d84d84e97c5502d",
+      "center_reproduction_error_px": 0.0,
+      "reference_time": "2023-01-16T08:00:45.000"
+    },
+    {
+      "frame": 10,
+      "sha256": "a67c87817a7d2f7664b6760a97365da18c7aebbaade4682997fddc825783d10d",
+      "center_reproduction_error_px": 0.0,
+      "reference_time": "2023-01-16T12:00:45.000"
+    },
+    {
+      "frame": 11,
+      "sha256": "8b060cff2ee09f60764108eb4d965cb8274bb0b941bbfd9a613f66186311e58f",
+      "center_reproduction_error_px": 0.0,
+      "reference_time": "2023-01-16T16:00:45.000"
+    },
+    {
+      "frame": 12,
+      "sha256": "68e201c1dcd63a2fb0dd1069bb135184a1654dd518a28ce489ac842dedb49391",
+      "center_reproduction_error_px": 0.0,
+      "reference_time": "2023-01-16T20:00:45.000"
+    },
+    {
+      "frame": 13,
+      "sha256": "50c42818c766331b39a0caaddd8e96ec1d60d3b6f1a0ac7156c35f0a1d989eac",
+      "center_reproduction_error_px": 0.0,
+      "reference_time": "2023-01-17T00:00:45.000"
+    }
+  ],
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "astropy": "7.2.4",
+    "sunpy": "6.1.2",
+    "scikit-image": "0.25.2"
+  },
+  "source_sha256": {
+    "run_jan15_track.py": "f912218cb83e65963b30c564bcbe5b950d57ee29c9a8099627e6e8f3fcda0edf",
+    "jan15_track_seeds.json": "693514923942cf8645da5ef6cbdff9316dc30dcb2f0509ff8625ae9fedce6f5f",
+    "core.py": "8e23739d23dd3db5edb6b0a1aba6159a069927069eae5746df5f816ad5d475bd",
+    "solar_motion.py": "25e7bd8099a790393b24a160437d805d5cea55413f76867cde5b8a8f96124740",
+    "run_hmi_pilot.py": "6d971d60d0779f285d5bd4dcf6cc374b3efcf200ecd43ae49136af902ddb6963"
+  },
+  "note": "Fixed manually reviewed boxes; strict single-component segmentation. Only complete 13-frame groups fitted. Formal regression errors exclude systematics."
+}
