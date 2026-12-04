@@ -11,3 +11,9 @@
 - [mar2_windows.csv](mar2_windows.csv): 7 строк.
 - [periodic_control.csv](periodic_control.csv): 20 строк.
 - [intensity_noise_scenarios.csv](intensity_noise_scenarios.csv): 4 строк.
+
+- [psf_scenarios.csv](psf_scenarios.csv): 8 сценариев дополнительного размытия.
+- [mar_orbital_telemetry.csv](mar_orbital_telemetry.csv): 13 заголовков FITS.
+- [mar_orbital_control.csv](mar_orbital_control.csv): 8 моделей регрессии.
+
+Код: [run_uncertainty_budget.py](../../run_uncertainty_budget.py), [run_mar_instrument_control.py](../../run_mar_instrument_control.py). Протокол новой проверки: [MAR_INSTRUMENT_CONTROL.md](../MAR_INSTRUMENT_CONTROL.md).

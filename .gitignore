@@ -24,3 +24,4 @@ example_power*/
 *.log
 .DS_Store
 Thumbs.db
+hmi_magnetograms_mar/
