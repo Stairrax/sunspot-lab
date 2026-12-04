@@ -11,6 +11,7 @@
 - [Серия 8–9 января](docs/JAN08_TRACK_RESULT.md)
 - [Leave-One-Out и широтный дрейф](docs/ROBUSTNESS.md)
 - [Контроль широтного дрейфа](docs/LATITUDE_CHECK.md)
+- [Соседние структуры и ошибки сопоставления](docs/NEIGHBOR_REGISTRATION.md)
 - [План расширения выборки](docs/SAMPLING_PROTOCOL.md)
 
 ## Windows: один раз настроить рабочую папку
