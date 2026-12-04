@@ -1,0 +1,44 @@
+[
+  {
+    "anchor": "target",
+    "size": 31,
+    "auto_pass": 13,
+    "complete": true,
+    "speed": 14.013020232037979,
+    "residual_rms_deg": 0.041147764022008655,
+    "correlation_with_centroid_residual": 0.9801877411462396
+  },
+  {
+    "anchor": "target",
+    "size": 51,
+    "auto_pass": 13,
+    "complete": true,
+    "speed": 14.011821038009584,
+    "residual_rms_deg": 0.04110984313924699,
+    "correlation_with_centroid_residual": 0.9821297224543816
+  },
+  {
+    "anchor": "central_left",
+    "size": 31,
+    "auto_pass": 11,
+    "complete": false
+  },
+  {
+    "anchor": "central_left",
+    "size": 51,
+    "auto_pass": 1,
+    "complete": false
+  },
+  {
+    "anchor": "central_right",
+    "size": 31,
+    "auto_pass": 7,
+    "complete": false
+  },
+  {
+    "anchor": "central_right",
+    "size": 51,
+    "auto_pass": 2,
+    "complete": false
+  }
+]

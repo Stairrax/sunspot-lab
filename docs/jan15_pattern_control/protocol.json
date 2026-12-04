@@ -1,0 +1,42 @@
+{
+  "anchors": {
+    "target": [
+      2976,
+      2713
+    ],
+    "central_left": [
+      2005,
+      2360
+    ],
+    "central_right": [
+      2073,
+      2345
+    ]
+  },
+  "sizes": [
+    31,
+    51
+  ],
+  "search_radius": 20,
+  "minimum_correlation": 0.7,
+  "minimum_peak_margin": 0.05,
+  "excluded_peak_radius": 3,
+  "subpixel": false,
+  "visual_review": "51px panels inspected: target has no obvious identity switch; neighbors evolve, no complete numeric control accepted. 31px neighbor matches not promoted by visual review. Numeric thresholds were not relaxed.",
+  "fits_sha256": [
+    "9958730357f2c39e95944c7f967b12a262cbbdc5636b22617d67ffbc51d2f1ef",
+    "f57e931c1c57dc0f90270f5f2c4c1c49f3908c99746ac3739c4f60789a7e0144",
+    "571b9c48d09c1b2d1d30dc985927e2241dc474f993bef7a31f3a3fb20423b887",
+    "5d44601a253c35784cef1a6a823029a2c8628cc6f25d247ca53a8695d98c3225",
+    "f62a4b3a7cdcaf6a8d766b5db35a1cd2aa4a3c2847eff55f05c19c937743679f",
+    "4529bfdfdc7069ad2e91c22845daafe9cafbd350abcdde2c3c93bd436516e953",
+    "025d1d02a0da77141b2176dc689836e8b62960ef24fa7e5c4cd871558f2861af",
+    "a1c7159e76da98a0410ab807e3bc2eb632c45f0e92bf03fe8fdf466c677211b5",
+    "493ff69f645480305647b261bbfcbb7fb4e55c29a5add5147d84d84e97c5502d",
+    "a67c87817a7d2f7664b6760a97365da18c7aebbaade4682997fddc825783d10d",
+    "8b060cff2ee09f60764108eb4d965cb8274bb0b941bbfd9a613f66186311e58f",
+    "68e201c1dcd63a2fb0dd1069bb135184a1654dd518a28ce489ac842dedb49391",
+    "50c42818c766331b39a0caaddd8e96ec1d60d3b6f1a0ac7156c35f0a1d989eac"
+  ],
+  "script_sha256": "9d5194f483a3646194b76f008e609e26b520b36159dc775060dcc93b2d166fc9"
+}
