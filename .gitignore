@@ -25,3 +25,6 @@ example_power*/
 .DS_Store
 Thumbs.db
 hmi_magnetograms_mar/
+hmi_sharp_test/
+hmi_sharp_medoc/
+*.tar
