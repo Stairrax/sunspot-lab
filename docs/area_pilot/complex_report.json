@@ -1,0 +1,34 @@
+{
+  "input_name": "hmi.ic_45s.2023.01.01_00_01_30_TAI.continuum.fits",
+  "input_sha256": "731f645d8bbe357601d46ce6f6faf0b021c4c4be76b644695ba3b46ce112b0a8",
+  "parameters": {
+    "x": 1810,
+    "y": 1320,
+    "half_width": 150,
+    "threshold": 0.9,
+    "sigma": 1.0,
+    "marker_radius": 2
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-image": "0.25.2"
+  },
+  "status": "needs_review",
+  "physical_area_measured": false,
+  "decay_measured": false,
+  "time_utc": "2023-01-01T00:00:22.100",
+  "normalization": "run_hmi_pilot.normalize_disk",
+  "x0": 1660,
+  "y0": 1170,
+  "quality": 0,
+  "metrics": {
+    "threshold_area_px": 5515,
+    "watershed_area_px": 627,
+    "intersection_over_union": 0.11368993653671804,
+    "watershed_minus_threshold_px": -4888
+  },
+  "flags": [
+    "manual_outer_boundary_review_required"
+  ]
+}
