@@ -1,0 +1,16 @@
+{
+  "purpose": "Technical marker-sensitivity pilot, not a decay sample",
+  "selection": "Three existing frames of the small January 1 structure; centers inspected on raw continuum",
+  "half_width": 40,
+  "threshold": 0.9,
+  "sigma": 1.0,
+  "marker_radii": [10, 12, 14],
+  "marker_center_offset": [0, 5],
+  "marker_shifts": [[0, 0], [-2, 0], [2, 0], [0, -2], [0, 2]],
+  "baseline_radius": 12,
+  "frames": [
+    {"file": "hmi.ic_45s.2023.01.01_00_01_30_TAI.continuum.fits", "sha256": "731f645d8bbe357601d46ce6f6faf0b021c4c4be76b644695ba3b46ce112b0a8", "x": 2119, "y": 1280},
+    {"file": "hmi.ic_45s.2023.01.01_04_01_30_TAI.continuum.fits", "sha256": "03599ee0a3649174005e6d039fff09bed8c6f7ff82eb9f49f0ae961a19513e30", "x": 2049, "y": 1280},
+    {"file": "hmi.ic_45s.2023.01.01_08_01_30_TAI.continuum.fits", "sha256": "0c7aa1a2a93364084b0f565d81fde623f42657d4ef0859def0c1fe2eb76b9c8b", "x": 1980, "y": 1280}
+  ]
+}

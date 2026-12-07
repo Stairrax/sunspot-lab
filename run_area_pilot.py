@@ -49,6 +49,7 @@ def main():
     parser.add_argument('--threshold', type=float, default=0.9)
     parser.add_argument('--sigma', type=float, default=1.0)
     parser.add_argument('--marker-radius', type=int, default=2)
+    parser.add_argument('--foreground', type=Path, help='Boolean NPY marker in patch coordinates; semi-automatic mode')
     parser.add_argument('--output', type=Path, default=Path('results_area_pilot'))
     args = parser.parse_args()
     if args.half_width < 4:
@@ -65,22 +66,28 @@ def main():
         report.update(info)
         np.save(out / 'normalized.npy', patch)
         plt.imsave(out / 'structure.png', patch, origin='lower', cmap='gray', vmin=0.2, vmax=1.1)
-        masks, metrics, flags = measure_areas(patch, seed, args.threshold, args.sigma, args.marker_radius)
+        foreground = None
+        if args.foreground is not None:
+            foreground = np.load(args.foreground, allow_pickle=False)
+            report['foreground_sha256'] = hashlib.sha256(args.foreground.read_bytes()).hexdigest()
+            report['foreground_name'] = args.foreground.name
+            np.save(out / 'foreground.npy', foreground)
+        masks, metrics, flags = measure_areas(patch, seed, args.threshold, args.sigma, args.marker_radius, foreground)
         report.update(status='needs_review', metrics=metrics, flags=flags)
         np.savez_compressed(out / 'masks.npz', **masks)
-        np.save(out / 'normalized.npy', patch)
         fig, axes = plt.subplots(1, 3, figsize=(12, 4))
         for ax in axes:
             ax.imshow(patch, origin='lower', cmap='gray', vmin=0.2, vmax=1.1)
             ax.plot(*seed, '+', color='cyan')
-        axes[0].set_title('Unmarked image: structure review')
+        axes[0].set_title('Input / foreground marker')
+        if foreground is not None:
+            axes[0].contour(foreground, levels=[0.5], colors='cyan', linewidths=0.8)
         for ax, (name, mask) in zip(axes[1:], masks.items()):
             ax.contour(mask, levels=[0.5], colors='red', linewidths=0.8)
             ax.set_title(f'{name}: {metrics[name + "_area_px"]} px')
         fig.tight_layout()
         fig.savefig(out / 'contours.png', dpi=150)
         plt.close(fig)
-        plt.imsave(out / 'structure.png', patch, origin='lower', cmap='gray', vmin=0.2, vmax=1.1)
     except ValueError as error:
         report.update(status='rejected', reason=str(error))
     (out / 'report.json').write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding='utf-8')

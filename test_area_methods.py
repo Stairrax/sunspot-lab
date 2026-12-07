@@ -42,6 +42,47 @@ class AreaTests(unittest.TestCase):
         _, _, flags = measure_areas(self.image, (40, 40))
         self.assertIn('dark_structure_on_background_ring', flags)
 
+    def test_penumbra_marker_crosses_inner_gradient(self):
+        y, x = np.indices((81, 81))
+        r = np.hypot(x - 40, y - 40)
+        truth = r <= 20
+        image = gaussian_filter(np.where(r <= 8, 0.2, np.where(truth, 0.75, 1.0)), 1.0)
+        small, _, _ = measure_areas(image, (40, 40))
+        wide, _, flags = measure_areas(image, (40, 40), foreground_mask=r <= 12)
+        self.assertLess(small['watershed'].sum(), truth.sum() / 2)
+        self.assertGreater((wide['watershed'] & truth).sum() / (wide['watershed'] | truth).sum(), 0.9)
+        self.assertIn('manual_foreground_marker', flags)
+
+    def test_manual_watershed_does_not_depend_on_comparison_threshold(self):
+        y, x = np.indices((81, 81))
+        r = np.hypot(x - 40, y - 40)
+        image = gaussian_filter(np.where(r <= 8, 0.2, np.where(r <= 20, 0.75, 1.0)), 1.0)
+        low, _, _ = measure_areas(image, (40, 40), threshold=0.6, foreground_mask=r <= 12)
+        high, _, _ = measure_areas(image, (40, 40), threshold=0.9, foreground_mask=r <= 12)
+        self.assertTrue(np.array_equal(low['watershed'], high['watershed']))
+        self.assertFalse(np.array_equal(low['threshold'], high['threshold']))
+
+    def test_disconnected_foreground_rejected(self):
+        foreground = np.zeros_like(self.truth)
+        foreground[40, 40] = True
+        foreground[20, 20] = True
+        with self.assertRaisesRegex(ValueError, 'foreground_must_be_connected'):
+            measure_areas(self.image, (40, 40), foreground_mask=foreground)
+
+    def test_foreground_edge_rejected(self):
+        foreground = np.zeros_like(self.truth)
+        foreground[:41, 40] = True
+        with self.assertRaisesRegex(ValueError, 'foreground_marker_touches_edge'):
+            measure_areas(self.image, (40, 40), foreground_mask=foreground)
+
+    def test_wrong_foreground_type_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'invalid_foreground_mask'):
+            measure_areas(self.image, (40, 40), foreground_mask=self.truth.astype(float))
+
+    def test_noninteger_seed_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'invalid_seed'):
+            measure_areas(self.image, (40.5, 40))
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,147 @@
+{
+  "config": {
+    "purpose": "Technical marker-sensitivity pilot, not a decay sample",
+    "selection": "Three existing frames of the small January 1 structure; centers inspected on raw continuum",
+    "half_width": 40,
+    "threshold": 0.9,
+    "sigma": 1.0,
+    "marker_radii": [
+      10,
+      12,
+      14
+    ],
+    "marker_center_offset": [
+      0,
+      5
+    ],
+    "marker_shifts": [
+      [
+        0,
+        0
+      ],
+      [
+        -2,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        -2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "baseline_radius": 12,
+    "frames": [
+      {
+        "file": "hmi.ic_45s.2023.01.01_00_01_30_TAI.continuum.fits",
+        "sha256": "731f645d8bbe357601d46ce6f6faf0b021c4c4be76b644695ba3b46ce112b0a8",
+        "x": 2119,
+        "y": 1280
+      },
+      {
+        "file": "hmi.ic_45s.2023.01.01_04_01_30_TAI.continuum.fits",
+        "sha256": "03599ee0a3649174005e6d039fff09bed8c6f7ff82eb9f49f0ae961a19513e30",
+        "x": 2049,
+        "y": 1280
+      },
+      {
+        "file": "hmi.ic_45s.2023.01.01_08_01_30_TAI.continuum.fits",
+        "sha256": "0c7aa1a2a93364084b0f565d81fde623f42657d4ef0859def0c1fe2eb76b9c8b",
+        "x": 1980,
+        "y": 1280
+      }
+    ]
+  },
+  "config_sha256": "c67e41630e26036e0a7b9a7ea8caca378be3be6651a54cf43c4316c3c192dd85",
+  "status": "technical_pilot_only",
+  "physical_area_measured": false,
+  "decay_measured": false,
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-image": "0.25.2",
+    "sunpy": "6.1.2",
+    "astropy": "8.0.3"
+  },
+  "source_sha256": {
+    "area_methods.py": "b855279de60f14d9fd9fdcf68cd0e6d865bc9ef825d7e58dbe35335dc2bc7d43",
+    "run_area_pilot.py": "334c6bab5e32a6aaa67a7316f2deaffd72396ddd889f178467aded7c2fae7010",
+    "run_area_marker_check.py": "ad9d2b0173787a558e26c2e6f3eed0919c5a38a79be8f0792827b0fed278c24b"
+  },
+  "frames": [
+    {
+      "file": "hmi.ic_45s.2023.01.01_00_01_30_TAI.continuum.fits",
+      "sha256": "731f645d8bbe357601d46ce6f6faf0b021c4c4be76b644695ba3b46ce112b0a8",
+      "x": 2119,
+      "y": 1280,
+      "time_utc": "2023-01-01T00:00:22.100",
+      "normalization": "run_hmi_pilot.normalize_disk",
+      "x0": 2079,
+      "y0": 1240,
+      "quality": 0
+    },
+    {
+      "file": "hmi.ic_45s.2023.01.01_04_01_30_TAI.continuum.fits",
+      "sha256": "03599ee0a3649174005e6d039fff09bed8c6f7ff82eb9f49f0ae961a19513e30",
+      "x": 2049,
+      "y": 1280,
+      "time_utc": "2023-01-01T04:00:22.300",
+      "normalization": "run_hmi_pilot.normalize_disk",
+      "x0": 2009,
+      "y0": 1240,
+      "quality": 0
+    },
+    {
+      "file": "hmi.ic_45s.2023.01.01_08_01_30_TAI.continuum.fits",
+      "sha256": "0c7aa1a2a93364084b0f565d81fde623f42657d4ef0859def0c1fe2eb76b9c8b",
+      "x": 1980,
+      "y": 1280,
+      "time_utc": "2023-01-01T08:00:22.300",
+      "normalization": "run_hmi_pilot.normalize_disk",
+      "x0": 1940,
+      "y0": 1240,
+      "quality": 0
+    }
+  ],
+  "summary": [
+    {
+      "frame": 1,
+      "time_utc": "2023-01-01T00:00:22.100",
+      "successful_variants": 15,
+      "total_variants": 15,
+      "baseline_area_px": 1121,
+      "min_area_px": 625,
+      "max_area_px": 1234,
+      "range_over_baseline": 0.5432649420160571,
+      "min_iou_with_baseline": 0.5575379125780553
+    },
+    {
+      "frame": 2,
+      "time_utc": "2023-01-01T04:00:22.300",
+      "successful_variants": 15,
+      "total_variants": 15,
+      "baseline_area_px": 946,
+      "min_area_px": 669,
+      "max_area_px": 1202,
+      "range_over_baseline": 0.5634249471458774,
+      "min_iou_with_baseline": 0.7071881606765328
+    },
+    {
+      "frame": 3,
+      "time_utc": "2023-01-01T08:00:22.300",
+      "successful_variants": 15,
+      "total_variants": 15,
+      "baseline_area_px": 989,
+      "min_area_px": 613,
+      "max_area_px": 1208,
+      "range_over_baseline": 0.6016177957532861,
+      "min_iou_with_baseline": 0.6198179979777553
+    }
+  ]
+}

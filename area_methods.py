@@ -12,10 +12,12 @@ def component(mask, seed):
     return labels == selected
 
 
-def measure_areas(image, seed, threshold=0.9, sigma=1.0, marker_radius=2):
+def measure_areas(image, seed, threshold=0.9, sigma=1.0, marker_radius=2, foreground_mask=None):
     image = np.asarray(image, dtype=float)
     if image.ndim != 2 or min(image.shape) < 9 or not np.isfinite(image).all():
         raise ValueError('invalid_patch')
+    if len(seed) != 2 or any(not isinstance(value, (int, np.integer)) for value in seed):
+        raise ValueError('invalid_seed')
     x, y = seed
     if not (0 < x < image.shape[1] - 1 and 0 < y < image.shape[0] - 1):
         raise ValueError('invalid_seed')
@@ -26,11 +28,20 @@ def measure_areas(image, seed, threshold=0.9, sigma=1.0, marker_radius=2):
     smooth = gaussian_filter(image, sigma=sigma)
     threshold_mask = component(smooth < threshold, seed)
     yy, xx = np.indices(image.shape)
-    foreground = (xx - x) ** 2 + (yy - y) ** 2 <= marker_radius ** 2
+    if foreground_mask is None:
+        foreground = (xx - x) ** 2 + (yy - y) ** 2 <= marker_radius ** 2
+    else:
+        foreground = np.asarray(foreground_mask)
+        if foreground.shape != image.shape or foreground.dtype != bool:
+            raise ValueError('invalid_foreground_mask')
+        if not foreground[y, x] or label(foreground)[1] != 1:
+            raise ValueError('foreground_must_be_connected_and_contain_seed')
     border = np.zeros(image.shape, dtype=bool)
     border[[0, -1], :] = True
     border[:, [0, -1]] = True
-    if np.any(foreground & border) or np.any(smooth[foreground] >= threshold):
+    if np.any(foreground & border):
+        raise ValueError('foreground_marker_touches_edge')
+    if foreground_mask is None and np.any(smooth[foreground] >= threshold):
         raise ValueError('foreground_marker_not_inside_spot')
     if np.any(threshold_mask & border):
         raise ValueError('threshold_reaches_patch_edge')
@@ -46,6 +57,8 @@ def measure_areas(image, seed, threshold=0.9, sigma=1.0, marker_radius=2):
     inner_ring[[1, -2], 1:-1] = True
     inner_ring[1:-1, [1, -2]] = True
     flags = ['manual_outer_boundary_review_required']
+    if foreground_mask is not None:
+        flags.append('manual_foreground_marker')
     if np.any(smooth[border] < threshold):
         flags.append('dark_structure_on_background_ring')
     if np.any(watershed_mask & inner_ring):
