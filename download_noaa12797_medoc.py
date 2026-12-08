@@ -11,7 +11,7 @@ START = datetime(2021, 1, 20, 20, 10, 30)
 FIRST_INDEX = 1229621
 PILOT = (4, 22, 34)
 KEYS = ["recnum", "quality", "crpix1", "crpix2", "cdelt1", "cdelt2",
-        "crota2", "crln_obs", "crlt_obs", "dsun_obs", "rsun_obs", "rsun_ref"]
+        "crota2", "crln_obs", "crlt_obs", "dsun_obs", "rsun_obs"]
 
 
 def checksum(stream):
@@ -54,6 +54,7 @@ def download(client, number, root):
     if len(selected) != 1:
         raise ValueError(f"Expected one record at index {index}, got {len(selected)}")
     row = selected[0]
+    print(f"{number + 1}/37 found record {index}; requesting metadata", flush=True)
     records = client.sdo_metadata_search(data_list=selected, keywords=KEYS)
     if len(records) != 1 or int(records[0]["recnum"]) != int(row.recnum):
         raise ValueError("Metadata does not match record")
@@ -70,7 +71,7 @@ def download(client, number, root):
     hashes = inspect(archives[0])
     payload = dict(series=SERIES, t_rec_index=index, recnum=int(row.recnum),
                    catalog_date_obs=str(row.date_obs), catalog_url=str(row.url),
-                   metadata=meta, fits_sha256=hashes)
+                   metadata=meta, missing_metadata=["rsun_ref"], fits_sha256=hashes)
     manifest.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
     print(f"{number + 1}/37 verified {row.date_obs}", flush=True)
     return folder
