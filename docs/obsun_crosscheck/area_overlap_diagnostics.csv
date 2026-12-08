@@ -1,0 +1,7 @@
+track,station_utc,station_instrument,independent_instrument,hmi_minus_station_min,station_area_msh,station_umbra_msh,penumbra_fraction_proxy,morphology_status,station_projected_px,hmi_threshold_px,intersection_px,hmi_to_station_projected_ratio,station_coverage,hmi_coverage,iou
+mar5,2023-03-15T05:12:00.000,Photoheliograph,True,-71.54,73,13,0.821918,catalogue_proxy,1591,1474,1384,0.926461,0.869893,0.938942,0.823319
+mar2,2023-03-15T05:12:00.000,Photoheliograph,True,-71.54,17,9,0.470588,catalogue_proxy,329,288,223,0.875380,0.677812,0.774306,0.565990
+mar5,2023-03-16T05:12:00.000,Photoheliograph,True,-71.53,79,11,0.860759,catalogue_proxy,1692,1289,1280,0.761820,0.756501,0.993018,0.752499
+mar2,2023-03-16T05:12:00.000,Photoheliograph,True,-71.53,8,1,0.875000,catalogue_proxy,146,206,114,1.410959,0.780822,0.553398,0.478992
+mar5,2023-03-17T03:23:43.000,SDO/HMI,False,-203.25,56,9,0.839286,catalogue_proxy,1143,1006,945,0.880140,0.826772,0.939364,0.784884
+mar2,2023-03-17T03:23:43.000,SDO/HMI,False,-203.25,3,0,,zero_reported_umbra_review,46,91,23,1.978261,0.500000,0.252747,0.201754
