@@ -10,7 +10,6 @@ import zipfile
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-BASE = "https://solar.physics.montana.edu/takeda/NOAA_reports/archive/2023/tgz/2023_SRS.tar.gz"
 NOAA = "https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/solar_region_summaries/2023"
 EXCLUDED = {13251, 13252}
 ROW = re.compile(r"^\s*(\d{4,5})\s+([NS])(\d{2})([EW])(\d{2})\s+(\d+)\s+(\d+)\s+([A-Za-z]{3})\s+(\d+)\s+(\d+)\s+(.+?)\s*$")
@@ -127,6 +126,42 @@ II. Regions Due to Return
     print("Parser and matching self-test passed")
 
 
+def fetch_noaa_reports(root):
+    cache = root / "noaa_daily"
+    cache.mkdir(exist_ok=True)
+    records = []
+    for i in range(365):
+        day = date(2023, 1, 1) + timedelta(days=i)
+        name = f"{day:%Y%m%d}SRS.txt"
+        path = cache / name
+        url = f"{NOAA}/{day:%m}/{name}"
+        if path.exists():
+            data = path.read_bytes()
+        else:
+            print(f"{i + 1}/365 {day}: downloading", flush=True)
+            try:
+                request = urllib.request.Request(url, headers={"User-Agent": "sunspot-lab/1.0"})
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    data = response.read()
+            except OSError as exc:
+                raise RuntimeError(f"NOAA request failed: {url}. Previously downloaded reports are cached.") from exc
+        content = data.decode("utf-8", errors="replace")
+        if "Solar Region Summary" not in content or "Regions with Sunspots" not in content:
+            raise ValueError(f"Unexpected report content: {url}")
+        if not path.exists():
+            temp = path.with_suffix(".tmp")
+            temp.write_bytes(data)
+            temp.replace(path)
+        records.append((name, data))
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
+        for name, data in records:
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            archive.addfile(info, io.BytesIO(data))
+    return buffer.getvalue()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--archive", type=Path)
@@ -145,8 +180,7 @@ def main():
     elif raw.exists():
         payload = raw.read_bytes()
     else:
-        with urllib.request.urlopen(BASE, timeout=60) as response:
-            payload = response.read()
+        payload = fetch_noaa_reports(root)
         raw.write_bytes(payload)
     rows, seen = [], set()
     with tarfile.open(fileobj=io.BytesIO(payload), mode="r:gz") as archive:
