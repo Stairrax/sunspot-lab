@@ -35,7 +35,7 @@ r.to_csv(root/'transitions.csv',index=False)
 rng=np.random.default_rng(12612)
 groups=list(t.groupby('group').indices.values())
 G=pd.get_dummies(r.group,dtype=float).to_numpy().T
-G/=G.sum(axis=1,keepdims=True)
+G = G / G.sum(axis=1, keepdims=True)
 print(len(groups),G.shape)
 def trial():
     i=np.concatenate([groups[k] for k in rng.integers(len(groups),size=len(groups))])

@@ -47,6 +47,12 @@ def render(spot, time, rng, size=128, samples=4, blur=0.6, noise=0.002):
     return intensity, (center_x, center_y)
 
 
+def ellipse_parameters(ellipse):
+    if hasattr(ellipse, "axis_lengths"):
+        return (*ellipse.center, *ellipse.axis_lengths, ellipse.theta)
+    return ellipse.params
+
+
 def fit_ellipse(points):
     points = np.asarray(points, dtype=float)
     if points.ndim != 2 or points.shape[1] != 2 or len(points) < 5:
@@ -97,6 +103,8 @@ def fit_ellipse(points):
     params = (float(cx), float(cy), float(axes[0]), float(axes[1]), angle)
     if not np.isfinite(params).all():
         raise ValueError('Non-finite ellipse parameters')
+    if hasattr(EllipseModel, "from_estimate"):
+        return EllipseModel(params[:2], params[2:4], params[4])
     ellipse = EllipseModel()
     ellipse.params = params
     return ellipse
@@ -128,7 +136,7 @@ def measure_centers(intensity, threshold=0.65, min_pixels=12):
     points = contour[:, ::-1]
     try:
         ellipse = fit_ellipse(points)
-        cx, cy, a, b, angle = ellipse.params
+        cx, cy, a, b, angle = ellipse_parameters(ellipse)
         residual = float(np.sqrt(np.mean(ellipse.residuals(points) ** 2)))
     except (ValueError, np.linalg.LinAlgError, FloatingPointError):
         return centers, int(mask.sum()), 'ellipse_fit_failed'

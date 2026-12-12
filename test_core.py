@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from core import fit_ellipse, Spot, fit_carrington_speed, fit_speed, measure_centers, render
+from core import ellipse_parameters, fit_ellipse, Spot, fit_carrington_speed, fit_speed, measure_centers, render
 
 
 class CoreTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class CoreTests(unittest.TestCase):
         points = np.column_stack((8 * np.cos(phase), 3 * np.sin(phase))) @ rotation.T
         points += [43.2, 71.6]
         ellipse = fit_ellipse(points)
-        np.testing.assert_allclose(ellipse.params[:4], [43.2, 71.6, 8, 3], atol=1e-8)
+        np.testing.assert_allclose(ellipse_parameters(ellipse)[:4], [43.2, 71.6, 8, 3], atol=1e-8)
         self.assertLess(np.max(ellipse.residuals(points)), 1e-6)
 
     def test_complex_eigen_dtype(self):
@@ -28,7 +28,7 @@ class CoreTests(unittest.TestCase):
             return values.astype(complex), vectors.astype(complex)
         with patch('core.np.linalg.eig', side_effect=complex_result):
             ellipse = fit_ellipse(points)
-        np.testing.assert_allclose(ellipse.params[:4], [30, 40, 7, 4], atol=1e-8)
+        np.testing.assert_allclose(ellipse_parameters(ellipse)[:4], [30, 40, 7, 4], atol=1e-8)
 
     def test_circle_complex_pair(self):
         phase = np.linspace(0, 2 * np.pi, 100, endpoint=False)
@@ -45,7 +45,7 @@ class CoreTests(unittest.TestCase):
             return values, vectors
         with patch('core.np.linalg.eig', side_effect=complex_pair):
             ellipse = fit_ellipse(points)
-        np.testing.assert_allclose(ellipse.params[:4], [40, 50, 6, 6], atol=1e-8)
+        np.testing.assert_allclose(ellipse_parameters(ellipse)[:4], [40, 50, 6, 6], atol=1e-8)
 
     def test_ellipse_failure_preserves_other_methods(self):
         image, truth = render(Spot(), 0, np.random.default_rng(1), noise=0)

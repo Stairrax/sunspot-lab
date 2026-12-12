@@ -1,0 +1,41 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Полутень · SDO/HMI</title>
+<style>body{margin:2vh auto;padding:0 15px;max-width:660px;background:#102331;color:#f5fbff;font:17px/1.35 system-ui}h1{font-size:23px}img{display:block;width:min(42vh,90vw);margin:12px auto;image-rendering:pixelated}button{padding:10px;border:1px solid #6b98a7;background:#18384a;color:white;font:inherit;border-radius:6px;cursor:pointer}section{display:grid;grid-template-columns:1fr 1fr;gap:7px}button:hover,button.active{background:#96ebd4;color:#102331}small{color:#abd2e3}nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}</style>
+<h1>Видна ли полутень у пятна в центре?</h1>
+<small>Оцени светло-серый пояс вокруг тёмного ядра. Если объект трудно выделить или мешает соседнее пятно, выбери «Не уверен». Все кадры показаны в одном масштабе.</small>
+<p id="status"></p><img id="photo" alt="Фрагмент снимка HMI">
+<section><button>1 · Выражена вокруг ядра</button><button>2 · Частичная, с разрывами</button><button>3 · Не различима</button><button>4 · Не уверен</button></section>
+<nav><button id="prev">Назад</button><button id="next">Дальше</button><button id="save">Скачать CSV</button></nav>
+<small id="hint">Ответ переключает кадр. До закрытия страницы скачай CSV. Данные не отправляются в сеть.</small>
+<script>
+const frames=JSON.parse("{}"), keys=Object.keys(frames), labels=['clear','partial','not_visible','uncertain']
+const buttons=[...document.querySelectorAll('section button')], get=id=>document.getElementById(id)
+let answers={}, i=0
+const storage='hmi-blind-june-154-v1'
+try{answers=JSON.parse(localStorage.getItem(storage)||'{}')}catch{}
+function missing(){return keys.findIndex(k=>!answers[k])}
+i=Math.max(0,missing())
+function draw(){
+ const n=keys.filter(k=>answers[k]).length
+ get('photo').src='data:image/png;base64,'+frames[keys[i]]
+ get('status').textContent='Кадр '+(i+1)+' из '+keys.length+' · Оценено '+n+(n===keys.length?' · Готово, скачай CSV':'')
+ buttons.forEach((b,j)=>b.classList.toggle('active',labels[j]===answers[keys[i]]))
+}
+buttons.forEach((b,j)=>b.onclick=()=>{
+ answers[keys[i]]=labels[j]
+ try{localStorage.setItem(storage,JSON.stringify(answers))}catch{get('hint').textContent='Автосохранение недоступно. Скачай CSV перед закрытием.'}
+ if(i<keys.length-1)i++
+ else if(missing()>=0)i=missing()
+ draw()
+})
+get('prev').onclick=()=>{i=Math.max(0,i-1);draw()}
+get('next').onclick=()=>{i=Math.min(keys.length-1,i+1);draw()}
+get('save').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob(['key,visual\n'+keys.map(k=>k+','+(answers[k]||'')).join('\n')+'\n'],{type:'text/csv'}))
+ link.download='blind_labels.csv'
+ link.click()
+}
+document.onkeydown=e=>{if(!e.repeat&&['1','2','3','4'].includes(e.key))buttons[Number(e.key)-1].click()}
+draw()
+</script></html>
