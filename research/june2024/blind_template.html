@@ -1,41 +1,202 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Полутень · SDO/HMI</title>
-<style>body{margin:2vh auto;padding:0 15px;max-width:660px;background:#102331;color:#f5fbff;font:17px/1.35 system-ui}h1{font-size:23px}img{display:block;width:min(42vh,90vw);margin:12px auto;image-rendering:pixelated}button{padding:10px;border:1px solid #6b98a7;background:#18384a;color:white;font:inherit;border-radius:6px;cursor:pointer}section{display:grid;grid-template-columns:1fr 1fr;gap:7px}button:hover,button.active{background:#96ebd4;color:#102331}small{color:#abd2e3}nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}</style>
-<h1>Видна ли полутень у пятна в центре?</h1>
-<small>Оцени светло-серый пояс вокруг тёмного ядра. Если объект трудно выделить или мешает соседнее пятно, выбери «Не уверен». Все кадры показаны в одном масштабе.</small>
-<p id="status"></p><img id="photo" alt="Фрагмент снимка HMI">
-<section><button>1 · Выражена вокруг ядра</button><button>2 · Частичная, с разрывами</button><button>3 · Не различима</button><button>4 · Не уверен</button></section>
-<nav><button id="prev">Назад</button><button id="next">Дальше</button><button id="save">Скачать CSV</button></nav>
-<small id="hint">Ответ переключает кадр. До закрытия страницы скачай CSV. Данные не отправляются в сеть.</small>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f3f2ee;--muted:#a6a6a4;--line:#393a3b;--accent:#ffad57;--side:clamp(320px,calc(100vh - 300px),610px)}
+body{margin:0;background:#171819;color:var(--ink);font:15px/1.45 'Segoe UI',Arial,sans-serif}
+main{width:min(1100px,94%);margin:auto}
+header,footer,.row,nav,.tools,.counter,.brand{display:flex;align-items:center;gap:14px}
+header,footer,.row,nav{justify-content:space-between}
+header{height:74px;border-bottom:1px solid var(--line)}
+.brand{font-size:18px;font-weight:600;letter-spacing:-.4px}
+svg{color:var(--accent)}
+.mono,kbd,output{font:14px Consolas,monospace;font-variant-numeric:tabular-nums}
+small,.sub,footer,.mono{color:var(--muted)}
+.sub,small,footer{font-size:14px}
+button{color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:8px 14px;cursor:pointer;font:inherit}
+button:hover:enabled{background:#292a2b;border-color:#747575}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+progress{width:140px;height:4px;border:0;appearance:none;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--accent)}
+progress::-moz-progress-bar{background:var(--accent)}
+article{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,4vw,62px);align-items:center;padding:clamp(16px,3vh,38px) 0}
+.stage{display:grid;place-items:center;background:#0c0d0e;padding:16px}
+#window{width:min(100%,var(--side));aspect-ratio:1;overflow:hidden;position:relative}
+img{display:block;width:100%;height:100%;image-rendering:pixelated;user-select:none;pointer-events:none}
+#window.zoomed{cursor:grab;touch-action:none}
+#window.zoomed:active{cursor:grabbing}
+.tools{flex-wrap:wrap;gap:10px;padding:12px 0}
+.tools button{padding:4px 10px}
+#minus,#plus{font-size:19px;width:36px}
+output{min-width:42px;text-align:center}
+label{margin-left:auto;font-size:14px}
+input[type=range]{accent-color:var(--accent);width:clamp(75px,9vw,140px);cursor:pointer}
+#reset,#load{color:#d2d3d4;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+h1{font-size:clamp(24px,2.1vw,32px);line-height:1.14;letter-spacing:-.7px;font-weight:600;margin:18px 0 10px}
+#status{color:var(--accent);letter-spacing:1px}
+p{margin:0 0 20px}
+section{border-top:1px solid var(--line)}
+section button{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;display:flex;align-items:center;text-align:left;gap:14px;padding:13px 6px;font-size:16px}
+kbd{border:1px solid #525354;border-radius:4px;display:grid;place-items:center;width:27px;height:27px;color:#dcdbd9}
+section button.active{color:var(--accent);background:#34291f}
+.active kbd,#save{color:#171819;background:var(--accent);border-color:var(--accent)}
+#save:hover{background:#ffc080}
+nav{margin:18px 0 10px}
+footer{padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+#hint{flex:1;min-width:200px}
+@media(max-width:1000px){.tools{gap:6px}label{margin-left:4px}.tools button{padding:4px 6px}}
+@media(max-width:810px){
+article{grid-template-columns:1fr;gap:10px;padding:10px 0}
+header{height:54px}.brand{font-size:16px}.brand svg{width:25px}.brand,.counter{gap:7px}
+progress,.brand .mono{display:none}.stage{padding:8px}#window{width:min(100%,34vh)}
+.tools{justify-content:center;padding:8px 0;gap:4px}.tools output{min-width:34px;font-size:12px}.tools #minus,.tools #plus{width:30px}.tools #reset{font-size:13px;padding:4px}.tools label{font-size:13px}
+h1{font-size:21px;margin:6px 0}p{margin-bottom:10px}section button{padding:8px 5px}
+nav{margin:10px 0}footer{gap:6px}#hint{flex-basis:100%}#count{font-size:12px}
+}
+</style>
+<main>
+<header>
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="currentColor"/><g fill="#171819"><ellipse cx="12" cy="18" rx="4" ry="3" transform="rotate(-32 12 18)"/><circle cx="18" cy="14" r="1.7"/><circle cx="21" cy="15" r="1"/></g></svg>Полутень <span class="mono">SDO / HMI</span></div>
+<div class="counter"><progress id="progress" aria-label="Оценено"></progress><span class="mono" id="count"></span></div>
+</header>
+<article>
+<div>
+<div class="stage"><div id="window"><img id="photo" alt="Центральное пятно на фрагменте снимка HMI" draggable="false"></div></div>
+<div class="tools">
+<button id="minus" aria-label="Уменьшить">−</button><output id="zoom">1×</output><button id="plus" aria-label="Увеличить">+</button>
+<label for="contrast">Контраст</label><input id="contrast" type="range" min="50" max="200" value="100" step="5"><output for="contrast" id="value">100%</output>
+<button id="reset" title="Исходный вид (0)">Сброс</button>
+</div>
+</div>
+<aside>
+<div class="mono" id="status" aria-live="polite"></div>
+<h1>Видна ли полутень?</h1>
+<p class="sub">Смотри на пятно в центре кадра. Полутень выглядит как серый пояс вокруг тёмного ядра.</p>
+<section><button><kbd>1</kbd>Выражена вокруг ядра</button><button><kbd>2</kbd>Частичная, с разрывами</button><button><kbd>3</kbd>Не различима</button><button><kbd>4</kbd>Не уверен</button></section>
+<nav><button id="prev">← Назад</button><button id="next">Дальше →</button></nav>
+<small>После ответа откроется следующий кадр с исходными настройками.</small>
+</aside>
+</article>
+<footer><span id="hint" role="status">Перед закрытием скачай оценки. Продолжить можно из CSV.</span><button id="load">Открыть CSV</button><input type="file" id="file" accept=".csv" hidden><button id="save">Скачать CSV</button></footer>
+</main>
 <script>
 const frames=JSON.parse("{}"), keys=Object.keys(frames), labels=['clear','partial','not_visible','uncertain']
 const buttons=[...document.querySelectorAll('section button')], get=id=>document.getElementById(id)
-let answers={}, i=0
 const storage='hmi-blind-june-154-v1'
-try{answers=JSON.parse(localStorage.getItem(storage)||'{}')}catch{}
+const view=get('window'), contrast=get('contrast')
+let answers={}, i=0, scale=1, x=0, y=0, drag=null
+try{answers=JSON.parse(localStorage.getItem(storage)||'{}')||{}}catch{}
+function persist(){
+ try{localStorage.setItem(storage,JSON.stringify(answers))}
+ catch{get('hint').textContent='Автосохранение недоступно. Скачай CSV перед закрытием.'}
+}
 function missing(){return keys.findIndex(k=>!answers[k])}
 i=Math.max(0,missing())
+function apply(){
+ const bound=view.clientWidth*(scale-1)/2
+ x=Math.max(-bound,Math.min(x,bound))
+ y=Math.max(-bound,Math.min(y,bound))
+ get('photo').style.transform='translate('+x+'px,'+y+'px) scale('+scale+')'
+ get('photo').style.filter='contrast('+contrast.value+'%)'
+ get('value').textContent=contrast.value+'%'
+ get('zoom').textContent=String(scale).replace('.',',')+'×'
+ get('minus').disabled=scale===1
+ get('plus').disabled=scale===4
+ view.classList.toggle('zoomed',scale>1)
+}
+function change(step){
+ const old=scale
+ scale=Math.max(1,Math.min(4,scale+step))
+ x*=scale/old
+ y*=scale/old
+ apply()
+}
+function reset(){scale=1;x=0;y=0;drag=null;contrast.value=100;apply()}
+get('minus').onclick=()=>change(-.5)
+get('plus').onclick=()=>change(.5)
+get('reset').onclick=reset
+contrast.oninput=apply
+view.onwheel=e=>{
+ if(e.ctrlKey||!e.deltaY)return
+ e.preventDefault()
+ change(-Math.sign(e.deltaY)*.5)
+}
+view.onpointerdown=e=>{
+ if(scale===1||!e.isPrimary)return
+ view.setPointerCapture(e.pointerId)
+ drag={id:e.pointerId,x:e.clientX-x,y:e.clientY-y}
+}
+view.onpointermove=e=>{
+ if(drag&&drag.id===e.pointerId){x=e.clientX-drag.x;y=e.clientY-drag.y;apply()}
+}
+view.onlostpointercapture=()=>drag=null
+window.onresize=apply
 function draw(){
  const n=keys.filter(k=>answers[k]).length
  get('photo').src='data:image/png;base64,'+frames[keys[i]]
- get('status').textContent='Кадр '+(i+1)+' из '+keys.length+' · Оценено '+n+(n===keys.length?' · Готово, скачай CSV':'')
- buttons.forEach((b,j)=>b.classList.toggle('active',labels[j]===answers[keys[i]]))
+ get('status').textContent='КАДР '+(i+1)+' / '+keys.length
+ get('count').textContent=n===keys.length?'Готово · '+n+' из '+n:'Оценено '+n+' из '+keys.length
+ get('progress').max=keys.length
+ get('progress').value=n
+ get('prev').disabled=i===0
+ get('next').disabled=i===keys.length-1
+ buttons.forEach((b,j)=>{
+  const active=labels[j]===answers[keys[i]]
+  b.classList.toggle('active',active)
+  b.setAttribute('aria-pressed',String(active))
+ })
+ reset()
 }
 buttons.forEach((b,j)=>b.onclick=()=>{
  answers[keys[i]]=labels[j]
- try{localStorage.setItem(storage,JSON.stringify(answers))}catch{get('hint').textContent='Автосохранение недоступно. Скачай CSV перед закрытием.'}
+ persist()
  if(i<keys.length-1)i++
  else if(missing()>=0)i=missing()
  draw()
 })
-get('prev').onclick=()=>{i=Math.max(0,i-1);draw()}
-get('next').onclick=()=>{i=Math.min(keys.length-1,i+1);draw()}
+get('prev').onclick=()=>{i--;draw()}
+get('next').onclick=()=>{i++;draw()}
 get('save').onclick=()=>{
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob(['key,visual\n'+keys.map(k=>k+','+(answers[k]||'')).join('\n')+'\n'],{type:'text/csv'}))
  link.download='blind_labels.csv'
  link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
-document.onkeydown=e=>{if(!e.repeat&&['1','2','3','4'].includes(e.key))buttons[Number(e.key)-1].click()}
+get('load').onclick=()=>get('file').click()
+get('file').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ e.target.value=''
+ try{
+  const rows=(await file.text()).trim().split(/\r?\n/)
+  if(rows.shift()!=='key,visual'||rows.length!==keys.length)throw Error()
+  const seen=new Set(), loaded={}
+  for(const row of rows){
+   const parts=row.split(','),[key,label]=parts
+   if(parts.length!==2||!keys.includes(key)||seen.has(key)||(label&&!labels.includes(label)))throw Error()
+   seen.add(key)
+   if(label)loaded[key]=label
+  }
+  if(keys.some(k=>answers[k]&&loaded[k]!==answers[k])&&!confirm('Заменить текущие оценки содержимым CSV?'))return
+  answers=loaded
+  i=Math.max(0,missing())
+  get('hint').textContent='Оценки загружены. Перед закрытием скачай новый CSV.'
+  persist()
+  draw()
+ }catch{get('hint').textContent='Файл не подошёл. Выбери исходный blind_labels.csv из этой программы.'}
+}
+document.onkeydown=e=>{
+ if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
+ if(['1','2','3','4'].includes(e.key))buttons[Number(e.key)-1].click()
+ if(e.key==='0')reset()
+ if(e.key==='+'||e.key==='=')change(.5)
+ if(e.key==='-')change(-.5)
+}
 draw()
 </script></html>
