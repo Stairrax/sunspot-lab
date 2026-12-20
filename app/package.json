@@ -1,0 +1,9 @@
+{
+  "name": "sunspot-lab",
+  "private": true,
+  "version": "0.2.1",
+  "type": "module",
+  "scripts": {
+    "test": "node --test frontend.test.js sensitivity.test.js tracking.test.js"
+  }
+}
