@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunspot Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/ui.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#observations"><span class="sun-mark" aria-hidden="true"></span>Sunspot Lab</a>
+    <nav id="navigation" aria-label="Sunspot Lab"></nav>
+    <div class="preferences">
+      <button id="theme" class="icon" type="button" aria-label="Тема">◐</button>
+      <button id="language" type="button" aria-label="Language">EN</button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <div id="status" role="status" aria-live="polite"></div>
+  <input id="files" type="file" accept=".fits,.fit,.fts,.fits.gz,.fit.gz,.fts.gz,.fz" multiple hidden>
+</body>
+</html>

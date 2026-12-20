@@ -1,0 +1,7 @@
+-r ../prototype_reference/reference/requirements.txt
+astropy==8.0.3
+Pillow==13.0.0
+scikit-image==0.26.0
+fastapi==0.168.1
+uvicorn==0.58.0
+httpx==0.29.0
