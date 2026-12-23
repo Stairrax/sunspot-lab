@@ -68,7 +68,6 @@
 
 ## Документация
 
-- [Состояние исследования](docs/PROGRESS.md)
 - [Методика, результаты и таблицы](docs/area_decay/README.md)
 - [Модели и проверочная выборка](docs/area_decay/MODELS.md)
 - [Установка и данные](docs/SETUP.md)
